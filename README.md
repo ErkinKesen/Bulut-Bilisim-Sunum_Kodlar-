@@ -33,7 +33,7 @@ export default {
       );
     }
 
-   const kayit = await env.LINKS.get(slug, "json");     // KV'den oku
+   const kayit = await env.LINKS.get(slug, "json");     
     if (!kayit) return new Response("Baglanti bulunamadi", { status: 404 });
 
    const hedef = kayit.ulkeler?.[ulke] ?? kayit.varsayilan;
