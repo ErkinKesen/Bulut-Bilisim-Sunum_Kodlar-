@@ -21,28 +21,24 @@
 
 
 
-
-
-
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     const slug = url.pathname.slice(1);                 
     const ulke = request.cf?.country ?? "XX";            
-
-  if (!slug) {
+    if (!slug) {
       return new Response(
-      'Merhaba! Cloudflare Edge sunucusundan baglaniyorsunuz.\nTespit Edilen Ulkeniz: ${ulke}\nKullanim: ${url.origin}/ders`,
+        'Merhaba! Cloudflare Edge sunucusundan baglaniyorsunuz.\nTespit Edilen Ulkeniz: ${ulke}\nKullanim: ${url.origin}/comu`,
         { headers: { "content-type": "text/plain; charset=utf-8" } }
       );
     }
 
-   const kayit = await env.LINKS.get(slug, "json");    
+   const kayit = await env.LINKS.get(slug, "json");     // KV'den oku
     if (!kayit) return new Response("Baglanti bulunamadi", { status: 404 });
 
-  const hedef = kayit.ulkeler?.[ulke] ?? kayit.varsayilan;
+   const hedef = kayit.ulkeler?.[ulke] ?? kayit.varsayilan;
 
-  return new Response(null, {
+   return new Response(null, {
       status: 302,
       headers: {
         "Location": hedef,
@@ -53,3 +49,5 @@ export default {
     });
   },
 };
+
+
